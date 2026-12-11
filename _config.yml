@@ -24,3 +24,6 @@ plugins:
 exclude:
   - README.md
   - _templates
+  - Gemfile
+  - Gemfile.lock
+  - vendor
