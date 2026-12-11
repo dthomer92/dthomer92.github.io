@@ -36,7 +36,7 @@ a:hover { text-decoration: underline; }
   -webkit-mask: url("../img/crabro.svg") center / 100% 100% no-repeat;
           mask: url("../img/crabro.svg") center / 100% 100% no-repeat; }
 @media (max-width: 640px) {
-  .hero::before { width: 480px; height: 420px; top: auto; bottom: -20px;
+  .hero::before { width: 88vw; height: 70vw; top: auto; bottom: 0;
     transform: translateX(-50%); opacity: .15; }
 }
 .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; }
