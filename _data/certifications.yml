@@ -1,0 +1,17 @@
+# Certifications shown on the home page, in this order.
+# verify_url is optional: paste a Credly / issuer verification link to show a "Verify" link.
+- name: CompTIA A+
+  issuer: CompTIA
+  verify_url:
+
+- name: CompTIA Network+
+  issuer: CompTIA
+  verify_url:
+
+- name: CompTIA Security+
+  issuer: CompTIA
+  verify_url:
+
+- name: ITIL 4 Foundation
+  issuer: PeopleCert
+  verify_url:

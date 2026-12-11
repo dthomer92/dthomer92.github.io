@@ -42,6 +42,14 @@ h2 { margin-top: 48px; border-bottom: 1px solid var(--line); padding-bottom: 6px
 .tag-homelab { color: var(--homelab); } .tag-networking { color: var(--networking); }
 .tag-ctf { color: var(--ctf); } .tag-tryhackme { color: var(--tryhackme); }
 
+.certs { list-style: none; padding: 0; margin: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.cert { display: flex; flex-direction: column; gap: 2px; background: var(--panel);
+  border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; }
+.cert-name { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.cert-issuer { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.cert-verify { font-size: 14px; margin-top: 4px; align-self: flex-start; }
+
 .list { list-style: none; padding: 0; }
 .list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .list li .muted { margin-left: 8px; font-size: 14px; }
@@ -71,3 +79,4 @@ details { background: var(--panel); border: 1px solid var(--line); border-radius
 summary { cursor: pointer; color: var(--accent); }
 
 .foot { margin-top: 64px; padding: 24px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.foot span + span::before { content: "·"; margin: 0 .5em; color: var(--muted); }

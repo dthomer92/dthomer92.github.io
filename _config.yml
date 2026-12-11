@@ -4,8 +4,8 @@ description: Portfolio of home lab builds, Cisco networking labs, CTF and TryHac
 author: David Thomer
 email: dthomer92@gmail.com
 github: dthomer92
-linkedin: YOUR-LINKEDIN-HANDLE
-tryhackme: YOUR-THM-USERNAME
+linkedin: davidthomer92
+tryhackme: D4vid.Sec
 
 # Switch url to https://crabro.net once the custom domain is set up
 url: "https://dthomer92.github.io"

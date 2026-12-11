@@ -9,8 +9,22 @@ title: Home
   <p class="lead">I use this space to document my homelab projects, network experiments, virtualization builds, and cybersecurity labs. Whether it's spinning up services in Proxmox, configuring switches and firewalls, troubleshooting network issues, or working through CTF and TryHackMe challenges, it all ends up here.</p>
   <p>
     <a class="btn" href="{{ '/writeups/' | relative_url }}">Read the write-ups</a>
-    <a class="btn ghost" href="{{ '/resume/' | relative_url }}">Resume</a>
   </p>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <ul class="certs">
+    {% for c in site.data.certifications %}
+    <li class="cert">
+      <span class="cert-name">{{ c.name }}</span>
+      <span class="cert-issuer">{{ c.issuer }}</span>
+      {% if c.verify_url and c.verify_url != "" %}
+      <a class="cert-verify" href="{{ c.verify_url }}" target="_blank" rel="noopener">Verify ↗</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
 <section id="projects">

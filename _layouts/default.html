@@ -13,17 +13,29 @@
     <nav>
       <a href="{{ '/#projects' | relative_url }}">Projects</a>
       <a href="{{ '/writeups/' | relative_url }}">Write-ups</a>
-      <a href="{{ '/resume/' | relative_url }}">Resume</a>
     </nav>
   </header>
   <main class="wrap">
     {{ content }}
   </main>
   <footer class="wrap foot">
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a> ·
-    <a href="https://github.com/{{ site.github }}">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a> ·
-    <a href="https://tryhackme.com/p/{{ site.tryhackme }}">TryHackMe</a>
+    {%- comment -%} A link is hidden when its value is empty or still a YOUR-... placeholder. {%- endcomment -%}
+    {%- assign v = site.email | append: "" | strip -%}{%- assign vu = v | upcase -%}
+    {%- unless v == "" or vu contains "YOUR-" %}
+    <span><a href="mailto:{{ v }}">{{ v }}</a></span>
+    {%- endunless -%}
+    {%- assign v = site.github | append: "" | strip -%}{%- assign vu = v | upcase -%}
+    {%- unless v == "" or vu contains "YOUR-" %}
+    <span><a href="https://github.com/{{ v }}">GitHub</a></span>
+    {%- endunless -%}
+    {%- assign v = site.linkedin | append: "" | strip -%}{%- assign vu = v | upcase -%}
+    {%- unless v == "" or vu contains "YOUR-" %}
+    <span><a href="https://www.linkedin.com/in/{{ v }}/">LinkedIn</a></span>
+    {%- endunless -%}
+    {%- assign v = site.tryhackme | append: "" | strip -%}{%- assign vu = v | upcase -%}
+    {%- unless v == "" or vu contains "YOUR-" %}
+    <span><a href="https://tryhackme.com/p/{{ v }}">TryHackMe</a></span>
+    {%- endunless %}
   </footer>
 </body>
 </html>
