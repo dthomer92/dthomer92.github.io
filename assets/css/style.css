@@ -36,8 +36,8 @@ a:hover { text-decoration: underline; }
   -webkit-mask: url("../img/crabro.svg") center / 100% 100% no-repeat;
           mask: url("../img/crabro.svg") center / 100% 100% no-repeat; }
 @media (max-width: 640px) {
-  .hero::before { width: 88vw; height: 70vw; top: auto; bottom: 0;
-    transform: translateX(-50%); opacity: .15; }
+  .hero::before { width: 88vw; height: 70vw; top: 50%;
+    transform: translate(-50%, -50%); opacity: .15; }
 }
 .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; }
 h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.2; margin: 8px 0 16px; }
