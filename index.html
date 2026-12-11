@@ -1,0 +1,43 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <p class="kicker">Help Desk Tier 2 · Army veteran (91D) · CCNA in progress · WGU student</p>
+  <h1>I build, break and document networks.</h1>
+  <p class="lead">This site collects my home lab builds, Cisco switching labs, and CTF / TryHackMe write-ups — each one documented the way I'd document a real change: requirements, design, config, verification, and what I'd do differently.</p>
+  <p>
+    <a class="btn" href="{{ '/writeups/' | relative_url }}">Read the write-ups</a>
+    <a class="btn ghost" href="{{ '/resume/' | relative_url }}">Resume</a>
+  </p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    {% for p in site.data.projects %}
+    <div class="card">
+      <span class="tag tag-{{ p.category }}">{{ p.category }}</span>
+      <h3>{% if p.link %}<a href="{{ p.link | relative_url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+      <p>{{ p.blurb }}</p>
+      <p class="stack">{% for s in p.stack %}<code>{{ s }}</code> {% endfor %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Recent write-ups</h2>
+  {% if site.posts.size == 0 %}
+    <p class="muted">First write-ups coming soon.</p>
+  {% endif %}
+  <ul class="list">
+    {% for post in site.posts limit:5 %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="muted">{{ post.date | date: "%b %Y" }}</span>
+      {% for c in post.categories %}<span class="tag tag-{{ c }}">{{ c }}</span>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>

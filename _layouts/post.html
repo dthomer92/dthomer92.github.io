@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="post">
+  <p class="meta">
+    <a href="{{ '/writeups/' | relative_url }}">← all write-ups</a> ·
+    {{ page.date | date: "%b %-d, %Y" }}
+    {% for c in page.categories %}<span class="tag tag-{{ c }}">{{ c }}</span>{% endfor %}
+  </p>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+
+  {% if page.tools or page.difficulty or page.platform %}
+  <dl class="facts">
+    {% if page.platform %}<div><dt>Platform</dt><dd>{{ page.platform }}</dd></div>{% endif %}
+    {% if page.difficulty %}<div><dt>Difficulty</dt><dd>{{ page.difficulty }}</dd></div>{% endif %}
+    {% if page.tools %}<div><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+
+  {{ content }}
+</article>

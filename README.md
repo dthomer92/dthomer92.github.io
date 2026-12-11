@@ -1,1 +1,31 @@
-# dthomer92.github.io
+# Portfolio site (Jekyll + GitHub Pages)
+
+Free hosting, no build tools needed — GitHub builds the site every time you push.
+
+## 1. Put it on GitHub
+1. Create a **public** repo (e.g. `portfolio`) on GitHub.
+2. Upload these files (or `git init && git add . && git commit -m "init" && git push`).
+3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → `main` / `/ (root)` → Save.
+4. In ~1 minute it's live at `https://USERNAME.github.io/portfolio/`.
+   - While testing on that URL, set `url: "https://USERNAME.github.io"` and `baseurl: "/portfolio"` in `_config.yml`.
+
+## 2. Point crabro.net at it (optional, do it once you have 2–3 write-ups)
+1. Settings → Pages → Custom domain → `crabro.net` → Save (this creates a `CNAME` file).
+2. At your DNS provider add four **A** records for `@`:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   and a **CNAME** `www` → `USERNAME.github.io`.
+   Leave your Fastmail **MX** records alone — email keeps working.
+3. Set `url: "https://crabro.net"` and `baseurl: ""`, then tick **Enforce HTTPS**.
+
+## 3. Add a write-up
+1. Copy a file from `_templates/` into `_posts/` named `YYYY-MM-DD-short-name.md`.
+2. Fill it in. Images go in `assets/img/`, referenced as `/assets/img/file.png`.
+3. Commit + push. It appears on /writeups/ automatically.
+4. Optionally add a `link:` to it in `_data/projects.yml`.
+
+Starter drafts in `_posts/` have `published: false` — set to `true` when done.
+
+## Before you publish anything
+- Strip passwords, enable secrets, SNMP communities, public IPs, serials and real hostnames from configs.
+- Don't name your employer's network or show its internal IPs/topology.
+- TryHackMe: link the room and redact flags/passwords. CTFs: only after the event ends.

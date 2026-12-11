@@ -1,0 +1,21 @@
+# Featured projects on the home page. Edit freely; `link` can point at a write-up.
+# Add  link: /writeups/<post-slug>/  under a project once its write-up is published.
+- name: 3-Node Proxmox HA Cluster
+  category: homelab
+  blurb: Highly available Proxmox VE cluster with a structured IP plan (10.0.<VLAN>.<VM ID>) for VMs and containers.
+  stack: [Proxmox VE, HA, VLANs, Linux]
+
+- name: Isolated DMZ Security Lab
+  category: homelab
+  blurb: Segmented lab behind an OPNsense firewall on a mini PC, with remote access and a planned dedicated Proxmox Backup Server.
+  stack: [OPNsense, Proxmox, Proxmox Backup Server, Netgear GS108E]
+
+- name: Cisco Switching Scenarios
+  category: networking
+  blurb: Client-style requirements built out on a physical Catalyst 3750G, expanding to a 2960C and FortiGate 60 for multi-device topologies.
+  stack: [Cisco IOS, VLANs, Trunking, FortiGate]
+
+- name: Automated Config Backups & Docs
+  category: networking
+  blurb: RANCID for automated Cisco config backups and a self-hosted Wiki.js knowledge base on Ubuntu.
+  stack: [RANCID, Wiki.js, Ubuntu]

@@ -1,0 +1,33 @@
+---
+layout: default
+title: Write-ups
+permalink: /writeups/
+---
+<h1>Write-ups</h1>
+<p class="muted">Filter by area:</p>
+<div class="filters">
+  <button class="on" data-f="all">all</button>
+  {% for cat in site.categories %}<button data-f="{{ cat[0] }}">{{ cat[0] }}</button>{% endfor %}
+</div>
+<ul class="list" id="posts">
+  {% for post in site.posts %}
+  <li data-cats="{{ post.categories | join: ' ' }}">
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <span class="muted">{{ post.date | date: "%b %-d, %Y" }}</span>
+    {% for c in post.categories %}<span class="tag tag-{{ c }}">{{ c }}</span>{% endfor %}
+    {% if post.summary %}<p class="muted small">{{ post.summary }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<script>
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    var f = b.dataset.f;
+    document.querySelectorAll('#posts li').forEach(function (li) {
+      li.style.display = (f === 'all' || li.dataset.cats.split(' ').indexOf(f) > -1) ? '' : 'none';
+    });
+  });
+});
+</script>

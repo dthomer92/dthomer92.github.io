@@ -1,0 +1,26 @@
+title: David Thomer
+tagline: IT Support → Network & Systems | Home lab, networking and security write-ups
+description: Portfolio of home lab builds, Cisco networking labs, CTF and TryHackMe write-ups.
+author: David Thomer
+email: dthomer92@gmail.com
+github: dthomer92
+linkedin: YOUR-LINKEDIN-HANDLE
+tryhackme: YOUR-THM-USERNAME
+
+# Switch url to https://crabro.net once the custom domain is set up
+url: "https://dthomer92.github.io"
+baseurl: ""
+
+permalink: /writeups/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - _templates
