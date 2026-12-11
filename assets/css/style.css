@@ -42,6 +42,11 @@ h2 { margin-top: 48px; border-bottom: 1px solid var(--line); padding-bottom: 6px
 .tag-homelab { color: var(--homelab); } .tag-networking { color: var(--networking); }
 .tag-ctf { color: var(--ctf); } .tag-tryhackme { color: var(--tryhackme); }
 
+.learning { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.learning-label { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-right: 4px; }
+.pill { font-family: var(--mono); font-size: 12px; line-height: 1.4; padding: 3px 10px; border-radius: 99px;
+  border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+
 .certs { list-style: none; padding: 0; margin: 0; display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .certs li { display: flex; }

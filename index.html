@@ -3,13 +3,24 @@ layout: default
 title: Home
 ---
 <section class="hero">
-  <p class="kicker">Help Desk Tier 2</p>
+  <p class="kicker">Help Desk Tier 2 · CompTIA A+ / Network+ / Security+ · CCNA in progress</p>
   <h1>Exploring infrastructure, networking, and cybersecurity.</h1>
   <p class="lead">This is my corner of the internet for building things, breaking things, and figuring out how they work.</p>
   <p class="lead">I use this space to document my homelab projects, network experiments, virtualization builds, and cybersecurity labs. Whether it's spinning up services in Proxmox, configuring switches and firewalls, troubleshooting network issues, or working through CTF and TryHackMe challenges, it all ends up here.</p>
   <p>
     <a class="btn" href="{{ '/writeups/' | relative_url }}">Read the write-ups</a>
   </p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I work help desk at Tier 2 and take on network and infrastructure work whenever I can: switch deployments, lab builds, and documentation. This site is where I write up what I build and break at home across infrastructure, networking, and security.</p>
+  {% if site.data.learning and site.data.learning.size > 0 %}
+  <div class="learning">
+    <span class="learning-label">Currently learning</span>
+    {% for t in site.data.learning %}<span class="pill">{{ t }}</span>{% endfor %}
+  </div>
+  {% endif %}
 </section>
 
 <section id="certifications">
