@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="38.1" height="66" viewBox="0 0 38.1 66">
+  <!-- Repeating honeycomb tile (pointy-top hexagons, r=22). -->
+  <path d="M19.05 0 L38.1 11 L38.1 33 L19.05 44 L0 33 L0 11 Z M19.05 44 L19.05 66"
+        fill="none" stroke="#3fb950" stroke-width="1.6"/>
+</svg>
