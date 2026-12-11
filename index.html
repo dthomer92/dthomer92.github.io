@@ -15,6 +15,9 @@ title: Home
 
 <section id="projects">
   <h2>Projects</h2>
+  {% if site.data.projects.size == 0 %}
+    <p class="muted">New projects coming soon.</p>
+  {% endif %}
   <div class="grid">
     {% for p in site.data.projects %}
     <div class="card">
