@@ -20,18 +20,17 @@ a:hover { text-decoration: underline; }
 .nav nav a:hover { color: var(--text); }
 
 .hero { padding: 56px 0 24px; position: relative; isolation: isolate; }
-/* Decorative Crabro silhouette: tinted with the accent colour via a mask, pushed past the
-   viewport's right edge (the wrap is centred, so offset by the side margin too). */
+/* Decorative Crabro silhouette: large, centred behind the hero text, tinted with the
+   accent colour via a mask. */
 .hero::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
-  width: 420px; height: 420px; top: 50%;
-  right: calc(-1 * max(0px, (100vw - 860px) / 2) - 140px);
-  transform: translateY(-50%) rotate(18deg);
+  width: 680px; height: 500px; left: 50%; top: calc(50% + 14px);
+  transform: translate(-50%, -50%) rotate(-6deg);
   background: var(--accent); opacity: .06;
   -webkit-mask: url("../img/crabro.svg") center / contain no-repeat;
           mask: url("../img/crabro.svg") center / contain no-repeat; }
 @media (max-width: 640px) {
-  .hero::before { width: 220px; height: 220px; top: auto; bottom: -10px; right: -70px;
-    transform: rotate(18deg); opacity: .04; }
+  .hero::before { width: 380px; height: 280px; top: auto; bottom: 0;
+    transform: translateX(-50%) rotate(-6deg); opacity: .045; }
 }
 .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; }
 h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.2; margin: 8px 0 16px; }
