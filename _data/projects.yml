@@ -1,9 +1,0 @@
-# Featured projects on the home page. Edit freely; `link` can point at a write-up.
-# Add  link: /writeups/<post-slug>/  under a project once its write-up is published.
-#
-# Example:
-# - name: Project name
-#   category: homelab
-#   blurb: One or two sentences about it.
-#   stack: [Tool, Tool]
-[]

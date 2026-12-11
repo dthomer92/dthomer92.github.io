@@ -7,6 +7,12 @@ layout: default
     {{ page.date | date: "%b %-d, %Y" }}
     {% for c in page.categories %}<span class="tag tag-{{ c }}">{{ c }}</span>{% endfor %}
   </p>
+  {% if page.project %}
+  {% assign proj = site.projects | where: "slug", page.project | first %}
+  {% assign parts = site.posts | where: "project", page.project | reverse %}
+  {% for p in parts %}{% if p.url == page.url %}{% assign idx = forloop.index %}{% assign i0 = forloop.index0 %}{% endif %}{% endfor %}
+  {% if proj %}<p class="part-of">Part {{ idx }} of {{ parts.size }} · <a href="{{ proj.url | relative_url }}">{{ proj.title | escape }}</a></p>{% endif %}
+  {% endif %}
   <h1>{{ page.title }}</h1>
   {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
 
@@ -19,4 +25,12 @@ layout: default
   {% endif %}
 
   {{ content }}
+
+  {% if page.project and parts.size > 1 %}
+  {% assign prev_i = i0 | minus: 1 %}{% assign next_i = i0 | plus: 1 %}
+  <nav class="part-nav">
+    {% if i0 > 0 %}<a href="{{ parts[prev_i].url | relative_url }}">← Part {{ idx | minus: 1 }}: {{ parts[prev_i].title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_i < parts.size %}<a href="{{ parts[next_i].url | relative_url }}">Part {{ idx | plus: 1 }}: {{ parts[next_i].title }} →</a>{% endif %}
+  </nav>
+  {% endif %}
 </article>

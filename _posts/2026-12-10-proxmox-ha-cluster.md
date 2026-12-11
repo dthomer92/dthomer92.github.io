@@ -2,6 +2,7 @@
 layout: post
 title: "Building a 3-Node Proxmox HA Cluster"
 categories: [homelab]
+project: proxmox-ha-cluster
 summary: "How I built a highly available Proxmox cluster for my home lab, and the IP scheme I use to keep it sane."
 tools: [Proxmox VE, Corosync, Linux]
 published: false   # flip to true when the TODOs are filled in

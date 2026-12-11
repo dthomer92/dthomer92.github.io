@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{% assign parts = site.posts | where: "project", page.slug | reverse %}
+<article class="post project">
+  <p class="meta">
+    <a href="{{ '/#projects' | relative_url }}">← all projects</a>
+    <span class="tag tag-{{ page.category }}">{{ page.category }}</span>
+  </p>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.blurb %}<p class="lead">{{ page.blurb | escape }}</p>{% endif %}
+  <dl class="facts">
+    {% if page.stack %}<div><dt>Tools</dt><dd>{{ page.stack | join: ", " | escape }}</dd></div>{% endif %}
+    <div><dt>Write-ups</dt><dd>{{ parts.size }}</dd></div>
+  </dl>
+
+  {{ content }}
+
+  <h2>Write-ups in this project</h2>
+  {% if parts.size == 0 %}
+    <p class="muted">Write-ups coming soon.</p>
+  {% else %}
+  <ol class="parts">
+    {% for post in parts %}
+    <li>
+      <span class="part-no">Part {{ forloop.index }}</span>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="muted">{{ post.date | date: "%b %-d, %Y" }}</span>
+      {% if post.summary %}<p class="muted small">{{ post.summary }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</article>

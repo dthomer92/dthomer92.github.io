@@ -8,7 +8,7 @@ title: Home
   <p class="lead">This is my corner of the internet for building things, breaking things, and figuring out how they work.</p>
   <p class="lead">Expect write-ups on spinning up services in Proxmox, configuring switches and firewalls, troubleshooting network issues, and working through CTF and TryHackMe challenges.</p>
   <p>
-    <a class="btn" href="{{ '/writeups/' | relative_url }}">Read the write-ups</a>
+    <a class="btn" href="{{ '/#projects' | relative_url }}">See my projects</a>
   </p>
 </section>
 
@@ -44,28 +44,33 @@ title: Home
 
 <section id="projects">
   <h2>Projects</h2>
-  {% if site.data.projects.size == 0 %}
+  {% assign projects = site.projects | sort: "order" %}
+  {% if projects.size == 0 %}
     <p class="muted">New projects coming soon.</p>
   {% endif %}
   <div class="grid">
-    {% for p in site.data.projects %}
-    <div class="card">
+    {% for p in projects %}
+    {% assign parts = site.posts | where: "project", p.slug %}
+    <a class="card card-link" href="{{ p.url | relative_url }}">
       <span class="tag tag-{{ p.category }}">{{ p.category }}</span>
-      <h3>{% if p.link %}<a href="{{ p.link | relative_url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
-      <p>{{ p.blurb }}</p>
-      <p class="stack">{% for s in p.stack %}<code>{{ s }}</code> {% endfor %}</p>
-    </div>
+      <h3>{{ p.title | escape }}</h3>
+      <p>{{ p.blurb | escape }}</p>
+      <p class="stack">{% for s in p.stack %}<code>{{ s | escape }}</code> {% endfor %}</p>
+      <p class="card-foot">{% if parts.size == 0 %}Write-up coming soon{% elsif parts.size == 1 %}1 write-up →{% else %}{{ parts.size }} write-ups →{% endif %}</p>
+    </a>
     {% endfor %}
   </div>
 </section>
 
-<section>
-  <h2>Recent write-ups</h2>
-  {% if site.posts.size == 0 %}
-    <p class="muted">First write-ups coming soon.</p>
-  {% endif %}
+<section id="other-writeups">
+  <h2>CTF &amp; other write-ups</h2>
+  {% comment %}Project write-ups live on their project pages; this lists everything else.{% endcomment %}
+  {% assign others = site.posts | where_exp: "post", "post.project == nil" %}
+  {% if others.size == 0 %}
+    <p class="muted">CTF and TryHackMe write-ups coming soon.</p>
+  {% else %}
   <ul class="list">
-    {% for post in site.posts limit:5 %}
+    {% for post in others limit:5 %}
     <li>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       <span class="muted">{{ post.date | date: "%b %Y" }}</span>
@@ -73,4 +78,6 @@ title: Home
     </li>
     {% endfor %}
   </ul>
+  {% endif %}
+  <p><a href="{{ '/writeups/' | relative_url }}">All write-ups →</a></p>
 </section>

@@ -2,6 +2,7 @@
 layout: post
 title: "Cisco Lab: TODO Scenario Name"
 categories: [networking]
+project: cisco-switching
 summary: "A client-style request built and verified on a physical Catalyst 3750G."
 tools: [Cisco IOS, Catalyst 3750G]
 published: false   # flip to true when the TODOs are filled in

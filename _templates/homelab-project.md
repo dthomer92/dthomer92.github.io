@@ -2,6 +2,7 @@
 layout: post
 title: "PROJECT NAME"
 categories: [homelab]
+project: TODO-project-name   # matches _projects/<name>.md; delete if not part of a project
 tools: [TODO]
 summary: "One sentence on what you built and why."
 ---

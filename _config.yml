@@ -12,6 +12,15 @@ url: "https://dthomer92.github.io"
 baseurl: ""
 
 permalink: /writeups/:title/
+
+# Each project is a file in _projects/; its page lists the write-ups tagged  project: <file-name>
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { type: projects }
+    values: { layout: project }
 markdown: kramdown
 highlighter: rouge
 kramdown:
