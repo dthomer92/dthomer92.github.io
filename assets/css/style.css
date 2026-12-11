@@ -6,7 +6,8 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden; overflow-x: clip; } /* the hero wasp hangs off the right edge */
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
@@ -18,7 +19,20 @@ a:hover { text-decoration: underline; }
 .nav nav a { margin-left: 18px; color: var(--muted); }
 .nav nav a:hover { color: var(--text); }
 
-.hero { padding: 56px 0 24px; }
+.hero { padding: 56px 0 24px; position: relative; isolation: isolate; }
+/* Decorative Crabro silhouette: tinted with the accent colour via a mask, pushed past the
+   viewport's right edge (the wrap is centred, so offset by the side margin too). */
+.hero::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 420px; height: 420px; top: 50%;
+  right: calc(-1 * max(0px, (100vw - 860px) / 2) - 140px);
+  transform: translateY(-50%) rotate(18deg);
+  background: var(--accent); opacity: .06;
+  -webkit-mask: url("../img/crabro.svg") center / contain no-repeat;
+          mask: url("../img/crabro.svg") center / contain no-repeat; }
+@media (max-width: 640px) {
+  .hero::before { width: 220px; height: 220px; top: auto; bottom: -10px; right: -70px;
+    transform: rotate(18deg); opacity: .04; }
+}
 .kicker { font-family: var(--mono); color: var(--accent); font-size: 14px; }
 h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.2; margin: 8px 0 16px; }
 h2 { margin-top: 48px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
