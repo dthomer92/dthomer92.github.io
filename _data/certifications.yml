@@ -1,17 +1,22 @@
 # Certifications shown on the home page, in this order.
-# verify_url is optional: paste a Credly / issuer verification link to show a "Verify" link.
+# image: badge file in assets/img/certs/ (square; shown at 96px)
+# verify_url: optional; when set, the whole card links to it (opens in a new tab).
 - name: CompTIA A+
   issuer: CompTIA
-  verify_url:
+  image: /assets/img/certs/aplus.png
+  verify_url: https://www.credly.com/badges/1f678726-32d0-405e-9b03-01e645434f9d/public_url
 
 - name: CompTIA Network+
   issuer: CompTIA
-  verify_url:
+  image: /assets/img/certs/netplus.png
+  verify_url: https://www.credly.com/badges/29c3fce8-1e79-474d-a548-a043720bf3f0/public_url
 
 - name: CompTIA Security+
   issuer: CompTIA
-  verify_url:
+  image: /assets/img/certs/secplus.png
+  verify_url: https://www.credly.com/badges/a9e7e539-4de8-4261-a0fa-8ea4bbec5a5f/public_url
 
 - name: ITIL 4 Foundation
   issuer: PeopleCert
-  verify_url:
+  image: /assets/img/certs/itil.png
+  verify_url: https://www.peoplecert.org/public-profile?ed=XCHu3ZqUTNLqDTg41zbcuCR9KoNvl5W4

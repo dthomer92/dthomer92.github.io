@@ -16,12 +16,16 @@ title: Home
   <h2>Certifications</h2>
   <ul class="certs">
     {% for c in site.data.certifications %}
-    <li class="cert">
-      <span class="cert-name">{{ c.name }}</span>
-      <span class="cert-issuer">{{ c.issuer }}</span>
+    <li>
       {% if c.verify_url and c.verify_url != "" %}
-      <a class="cert-verify" href="{{ c.verify_url }}" target="_blank" rel="noopener">Verify ↗</a>
+      <a class="cert" href="{{ c.verify_url }}" target="_blank" rel="noopener">
+      {% else %}
+      <div class="cert">
       {% endif %}
+        {% if c.image %}<img class="cert-badge" src="{{ c.image | relative_url }}" alt="{{ c.name }} badge" width="96" height="96">{% endif %}
+        <span class="cert-name">{{ c.name }}</span>
+        <span class="cert-issuer">{{ c.issuer }}</span>
+      {% if c.verify_url and c.verify_url != "" %}</a>{% else %}</div>{% endif %}
     </li>
     {% endfor %}
   </ul>
