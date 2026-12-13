@@ -84,7 +84,7 @@ Here's how the logic works:
 4. **Why "CTF" doesn't matter.** `%s` is greedy: it reads everything up to the next whitespace. It swallows the rest of the input, so the trailing `CTF` in the format string is never matched against anything. If you add `CTF` to the end of your input, it goes into the buffer and the `_init` comparison fails.
 
 ## Getting in
-From Ghidra I knew `_init` was the value that mattered, but I still hadn't worked out what to do with the `DoYouEven` part of the format string. I used the room's hint, which pointed me to that prefix. Typing the prefix followed by the real compared value worked:
+From Ghidra I knew `_init` was the value that mattered, but I still hadn't worked out what to do with the `DoYouEven` part of the format string. I used an outside hint to put the final password together: typing the prefix followed by the real compared value worked:
 
 ```
 $ ./binary/*
