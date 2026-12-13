@@ -6,7 +6,7 @@ platform: TryHackMe
 difficulty: Easy
 tools: [file, strings, Ghidra]
 summary: "Reverse engineering a password-checking binary: strings turned up the pieces, and Ghidra showed how they fit together, including a decoy comparison and a scanf format trick."
-published: false
+published: true
 ---
 
 > Room: [Compiled](https://tryhackme.com/room/compiled). Try it yourself first. Spoilers below. Flags and passwords are redacted.
