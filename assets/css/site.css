@@ -121,3 +121,8 @@ summary { cursor: pointer; color: var(--accent); }
 
 .foot { margin-top: 64px; padding: 24px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .foot span + span::before { content: "·"; margin: 0 .5em; color: var(--muted); }
+
+/* Wide tables scroll sideways on phones instead of being cut off */
+@media (max-width: 640px) {
+  .post table { display: block; overflow-x: auto; }
+}
