@@ -113,7 +113,7 @@ All tests were run from the laptop on sw1 port 6, with Wi-Fi off and the wired c
 | Ping VLAN gateways 10.0.60.1 / 10.0.70.1 / 10.0.80.1 | Replies | Pass |
 | fw1 GUI from home Wi-Fi only (https://10.0.0.60) | Loads | Pass |
 
-The gateway pings confirm the VLAN interfaces are up on fw1. Tagging through sw1 gets tested in Part 2, when a VM on VLAN 60 gets a 10.0.60.x address. The SERVERS, CLIENTS and SECLAB rules get tested in Part 2 too, once there are VMs on those VLANs.
+The gateway pings confirm the VLAN interfaces are up on fw1. Tagging through sw1 gets tested in Part 3, when a VM on VLAN 60 gets a 10.0.60.x address. The SERVERS, CLIENTS and SECLAB rules get tested then too, once there are VMs on those VLANs.
 
 ![Interfaces overview with SERVERS, CLIENTS and SECLAB up](/assets/img/proxmox-network/interfaces-after.png)
 
@@ -141,4 +141,4 @@ Fix: I applied the VLAN devices under Interfaces > Devices > VLAN. That made the
 - **After creating VLANs in OPNsense, confirm they show in Interfaces > Overview with their addresses** before testing anything through them.
 
 ## Next
-Part 2: installing Proxmox on pve1, pve2 and pve3 at 10.0.50.11, .12 and .13.
+[Part 2](/writeups/proxmox-install-cluster/): installing Proxmox on pve1, pve2 and pve3 at 10.0.50.11, .12 and .13, and joining them into a cluster.
